@@ -1,6 +1,6 @@
 # Blogspace
 
-A full-stack blogging platform: write rich posts with an block-based editor, save drafts, publish with tags, and discuss through likes, comments and nested replies with real-time notifications.
+A full-stack blogging platform: write rich posts with a block-based editor, save drafts, publish with tags, and discuss through likes, comments and nested replies with real-time notifications.
 
 **Live demo:** https://blogging-mern-webapp.netlify.app. Use **Try the demo account** on the sign-in page, or sign up.
 
