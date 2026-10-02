@@ -9,6 +9,7 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
 import { DropdownMenu, DropdownMenuTrigger } from "./ui/dropdown-menu";
+import Icon from "./Icon";
 
 const NavBar = () => {
   const [searchVisibility, setShowSearchVisibility] = useState(false);
@@ -53,8 +54,9 @@ const NavBar = () => {
   return (
     <>
       <nav className="navbar z-50">
-        <Link to="/" className=" flex-none w-10">
-          <img src={logo} className="w-full" />
+        <Link to="/" className="flex flex-none items-center gap-2" aria-label="Blogspace home">
+          <img src={logo} alt="" className="w-9" />
+          <span className="hidden text-xl font-bold tracking-tight text-black sm:inline">Blogspace</span>
         </Link>
 
 
@@ -83,7 +85,7 @@ const NavBar = () => {
             <Search className="h-4 w-4" />
           </Button>
           <Link to="/editor" className="hidden md:flex gap-2 link text-xl">
-            <i className="fi fi-rr-file-edit"></i>
+            <Icon name="fi-rr-file-edit" />
             <p>Write</p>
           </Link>
 
@@ -91,7 +93,7 @@ const NavBar = () => {
             <>
               <Link to="/dashboard/notifications">
                 <Button variant="light" size="icon" className="relative">
-                  <i className="fi fi-rr-bell text-xl"></i>
+                  <Icon name="fi-rr-bell" className="text-xl" />
                   {
                     new_notification_available ? <span className="bg-red w-3 h-3 rounded-full absolute z-10 top-1.5 right-1.5 ring-2 ring-white"></span> : ""
                   }

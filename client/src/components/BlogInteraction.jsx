@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { UserContext } from "../App";
 import { Toaster,toast } from "react-hot-toast";
 import axios from "axios"
+import Icon from "./Icon";
 
 const BlogInteraction = () => { 
     
@@ -85,14 +86,14 @@ const BlogInteraction = () => {
       <div className="flex gap-6 justify-between">
         <div className="flex gap-3 items-center">
           <button onClick={handleLikeFunc} className={"w-10 h-10 rounded-full flex items-center justify-center " + (likedByUser ? "bg-red/20 text-red" : "bg-grey/80")}>
-            <i className={"fi " + (likedByUser ? "fi-sr-heart" : "fi-rr-heart")}></i>
+            <Icon name={(likedByUser ? "fi-sr-heart" : "fi-rr-heart")} />
           </button>
           <p className="text-xl text-dark-grey">{total_likes}</p>
 
           <button
             onClick={()=>setCommentsWrapper(preVal=> !preVal)}
            className="w-10 h-10 rounded-full flex items-center justify-center bg-grey/80">
-            <i className="fi fi-rr-comment-dots"></i>
+            <Icon name="fi-rr-comment-dots" />
           </button>
           <p className="text-xl text-dark-grey">{total_comments}</p>
         </div>
@@ -104,7 +105,7 @@ const BlogInteraction = () => {
             
         }
           <Link to ={`https://twitter.com/intent/tweet?text=Read ${title}&url=${location.href}`}>
-            <i className="fi fi-brands-twitter text-xl hover:text-twitter"></i>
+            <Icon name="fi-brands-twitter" className="text-xl hover:text-twitter" />
           </Link>
 
         </div>

@@ -7,7 +7,7 @@ import Loader from "../components/loader.component";
 import toast, { Toaster } from "react-hot-toast";
 import InputBoxComponent from "../components/InputBoxComponent";
 import { uploadImage } from "../common/Aws";
-import { storeInSession } from "../common/session";
+import { storeInSession } from "../common/Session";
 
 const EditProfilePage = () => {
   const [profile, setProfile] = useState(profileDataStructure);
@@ -39,11 +39,15 @@ const EditProfilePage = () => {
   useEffect(() => {
     if (access_token) {
       axios
-        .post(import.meta.env.VITE_HOST + "/get-profile", {
-          username: userAuth.username,
-        })
+        .post(
+          import.meta.env.VITE_HOST + "/get-profile",
+          { username: userAuth.username },
+          // Signed in: the server includes your own email in the response.
+          { headers: { Authorization: `Bearer ${access_token}` } }
+        )
         .then(({ data }) => {
           setProfile(data);
+          setCharactersLeft(bioLimit - (data?.personal_info?.bio || "").length);
           setLoading(false);
         })
         .catch((err) => {

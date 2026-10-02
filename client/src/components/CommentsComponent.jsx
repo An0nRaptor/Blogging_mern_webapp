@@ -5,6 +5,7 @@ import axios from "axios";
 import NoDataMessage from "./NoDataComponent";
 import AnimationWrapper from "../common/PageAnimation";
 import CommentCard from "../components/CommentCard"
+import Icon from "./Icon";
 
 
 
@@ -66,7 +67,7 @@ const CommentsContainer = () => {
           Comments
           <p className="text-lg mt-2 w-[70%] text-dark-grey line-clamp-1">{title}</p>
           <button onClick={()=>setCommentsWrapper(preVal => !preVal)} className="absolute top-0 right-0 flex justify-center items-center w-12 h-12 rounded-full bg-grey ">
-          <i className="fi fi-br-cross text-2xl mt-1"></i>
+          <Icon name="fi-br-cross" className="text-2xl mt-1" />
           </button>
         </h1>
       </div>

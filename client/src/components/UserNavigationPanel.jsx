@@ -1,7 +1,8 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useContext } from "react";
 import { UserContext } from "../App";
-import { removeFromSession } from "../common/session";
+import { removeFromSession } from "../common/Session";
+import Icon from "./Icon";
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -23,28 +24,28 @@ const UserNavigationPanel = () => {
     <DropdownMenuContent>
       <DropdownMenuItem asChild className="md:hidden">
         <Link to="/editor">
-          <i className="fi fi-rr-file-edit"></i>
+          <Icon name="fi-rr-file-edit" />
           Write
         </Link>
       </DropdownMenuItem>
 
       <DropdownMenuItem asChild>
         <Link to={`/user/${username}`}>
-          <i className="fi fi-rr-user"></i>
+          <Icon name="fi-rr-user" />
           Profile
         </Link>
       </DropdownMenuItem>
 
       <DropdownMenuItem asChild>
         <Link to="/dashboard/blogs">
-          <i className="fi fi-rr-dashboard"></i>
+          <Icon name="fi-rr-dashboard" />
           Dashboard
         </Link>
       </DropdownMenuItem>
 
       <DropdownMenuItem asChild>
         <Link to="/settings/edit-profile">
-          <i className="fi fi-rr-settings"></i>
+          <Icon name="fi-rr-settings" />
           Settings
         </Link>
       </DropdownMenuItem>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Input } from "./ui/input";
+import Icon from "./Icon";
 
 const InputBoxComponent = ({ name, id, type, placeholder, value, icon, disable = false }) => {
 
@@ -17,7 +18,7 @@ const InputBoxComponent = ({ name, id, type, placeholder, value, icon, disable =
         disabled={disable}
         className="pl-12 pr-12 disabled:opacity-50"
       />
-      <i className={"fi " + icon + " absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"}></i>
+      <Icon name={icon} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
       {type == "password" ? (
         <button
           type="button"

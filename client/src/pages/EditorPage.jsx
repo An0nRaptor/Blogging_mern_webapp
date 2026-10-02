@@ -44,9 +44,10 @@ const EditorPage = () => {
 
       }
 
+      // Drafts and edit mode are only served to the author, so send the token.
       axios.post(import.meta.env.VITE_HOST + '/get-blog' , {
 
-              blog_id,draft:true,mode:'edit'})
+              blog_id,draft:true,mode:'edit'}, { headers: { Authorization: `Bearer ${access_token}` } })
 
             .then(({data:{blog}})=>{
 

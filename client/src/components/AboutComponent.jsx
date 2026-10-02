@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { getFullDay } from "../common/date";
+import Icon from "./Icon";
 
 const AboutUser = ({className,bio,social_links,joinedAt}) => {
   return (
@@ -12,7 +13,7 @@ const AboutUser = ({className,bio,social_links,joinedAt}) => {
                 let link = social_links[key]
 
                  return link ? <Link to={link} key={key} target="_blank">{key}
-                 <i className={"fi " + (key != 'website' ? "fi-brands-" + key : "fi-rr-globe") + " text-2xl hover:text-black"}></i>
+                 <Icon name={(key != 'website' ? "fi-brands-" + key : "fi-rr-globe")} className="text-2xl hover:text-black" />
                  
                  </Link> : " "
             })

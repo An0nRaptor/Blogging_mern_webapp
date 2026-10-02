@@ -1,19 +1,22 @@
 import { Route, Routes } from "react-router-dom";
 import NavBar from "./components/NavBar";
 import UserAuthForm from "./pages/UserAuthForm";
-import { createContext, useEffect, useState } from "react";
-import { lookInSession } from "./common/session";
-import EditorPage from "./pages/EditorPage";
+import { createContext, lazy, Suspense, useEffect, useState } from "react";
+import { lookInSession } from "./common/Session";
 import HomePage from "./pages/HomePage";
 import SearchPage from "./pages/SearchPage";
 import PageNotFound from "./pages/PageNotFound";
 import ProfilePage from "./pages/ProfilePage";
 import BlogPage from "./pages/BlogPage";
 import SideNav from "./components/SideNav";
-import ChangePassword from "./pages/ChangePassword";
-import EditProfilePage from "./pages/EditProfilePage";
-import NotificationsPage from "./pages/NotificationsPage";
-import ManageBlogs from "./components/ManageBlogs";
+import Loader from "./components/loader.component";
+
+// Writer-only pages load on demand, so readers don't download the editor.
+const EditorPage = lazy(() => import("./pages/EditorPage"));
+const ChangePassword = lazy(() => import("./pages/ChangePassword"));
+const EditProfilePage = lazy(() => import("./pages/EditProfilePage"));
+const NotificationsPage = lazy(() => import("./pages/NotificationsPage"));
+const ManageBlogs = lazy(() => import("./components/ManageBlogs"));
 
 export const UserContext = createContext({});
 
@@ -32,6 +35,7 @@ const App = () => {
   return (
 
     <UserContext.Provider value={{ userAuth, setUserAuth }}>
+      <Suspense fallback={<Loader />}>
       <Routes>
         <Route path="/editor" element={<EditorPage />} />
         <Route path="/editor/:blog_id" element={<EditorPage />} />
@@ -39,11 +43,11 @@ const App = () => {
           <Route index element={<HomePage />} />
           <Route path="dashboard" element={<SideNav />}>
             <Route path="blogs" element={<ManageBlogs />} />
-            <Route path="notifications" element={<NotificationsPage />} />1{" "}
+            <Route path="notifications" element={<NotificationsPage />} />
           </Route>
           <Route path="/settings" element={<SideNav />}>
             <Route path="edit-profile" element={<EditProfilePage />} />
-            <Route path="change-password" element={<ChangePassword />} />1{" "}
+            <Route path="change-password" element={<ChangePassword />} />
           </Route>
           <Route path="signin" element={<UserAuthForm type="sign-in" />} />
           <Route path="signup" element={<UserAuthForm type="sign-up" />} />
@@ -53,6 +57,7 @@ const App = () => {
           <Route path="*" element={<PageNotFound />} />
         </Route>
       </Routes>
+      </Suspense>
     </UserContext.Provider>
 
   );

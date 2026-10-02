@@ -173,7 +173,7 @@ const HomePage = () => {
           <div className="flex flex-col gap-10 ">
             <div>
               <h1 className="font-medium text-xl mb-8">
-                Stories from all Intrests
+                Stories from all interests
               </h1>
 
               <div className="flex gap-3 flex-wrap">

@@ -1,3 +1,9 @@
 .env
 node_modules
 client/node_modules
+# Secrets
+*firebase-adminsdk*.json
+.env
+.netlify
+client/dist/
+node_modules/

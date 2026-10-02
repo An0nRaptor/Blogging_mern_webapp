@@ -10,6 +10,7 @@ import AnimationWrapper from "../common/PageAnimation"
 import { ManageDraftBlogPost, ManagePublishedBlogCard } from "./ManagePublishedBlogCard"
 import LoadMoreDataBtn from "./LoadMoreDataBtn"
 import { useSearchParams } from "react-router-dom"
+import Icon from "./Icon";
 
 const ManageBlogs = () => {
 
@@ -110,7 +111,7 @@ const ManageBlogs = () => {
             <Toaster/>
             <div className="relative max-md:mt-5 md:mt-8 mb-10">
             <input type="search" className="w-full bg-grey p-4 pl-12 rounded-full placeholder:text-dark-grey" placeholder="Search Blogs" onChange={handleChange} onKeyDown={handleSearch}/>
-                <i className="fi fi-rr-search absolute right-[10%] md:pointer-events-none md:left-5 top-1/2 -translate-y-1/2 text-xl text-dark-grey"></i>
+                <Icon name="fi-rr-search" className="absolute right-[10%] md:pointer-events-none md:left-5 top-1/2 -translate-y-1/2 text-xl text-dark-grey" />
             </div>
 
             <InPageNavigation routes={["Published Blogs", "Drafts"]} defaultActiveIndex={activeTab != 'draft' ? 0 : 1}>

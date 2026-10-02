@@ -1,0 +1,24 @@
+[build]
+  # Client is built from client/; the API is an Express app in server/ run as a function.
+  command = "npm --prefix server ci && npm --prefix client ci && npm --prefix client run build"
+  publish = "client/dist"
+  functions = "server/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

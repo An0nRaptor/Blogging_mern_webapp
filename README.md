@@ -1,48 +1,54 @@
-# FullStack Mern Blogging Webapp
+# Blogspace
 
-![#f03c15](https://www.iconsdb.com/icons/download/color/f03c15/circle-16.png)  Fully modern editor
-![#f03c15](https://www.iconsdb.com/icons/download/color/f03c15/circle-16.png)  Working notification system
-![#f03c15](https://www.iconsdb.com/icons/download/color/f03c15/circle-16.png)  Comments system
-![#f03c15](https://www.iconsdb.com/icons/download/color/f03c15/circle-16.png)  Modern design and responsive layout
+A full-stack blogging platform: write rich posts with an block-based editor, save drafts, publish with tags, and discuss through likes, comments and nested replies with real-time notifications.
 
-## Uses:
- <li>MongoDB as the database</li>
- <li>Node.js for server-side coding</li>
- <li>React.js for frontend development</li>
+**Live demo:** https://blogging-mern-webapp.netlify.app. Use **Try the demo account** on the sign-in page, or sign up.
 
-<br/>
-Learn a lot while making this project
+## Features
 
-<br/>
+- Rich-text editor (Editor.js): headings, lists, quotes, code, embeds and images
+- Drafts, publishing with tags, and a dashboard to manage published posts and drafts with read/like/comment stats
+- Home feed with pagination, trending posts and tag filters; search across posts and users
+- Likes, comments and nested replies, with a notifications inbox (likes, comments, replies)
+- Profiles with bio and social links; email/password and Google sign-in (Firebase)
 
-## Tech-Stack-
-<br/>
+## Tech stack
 
-<div align="left">
-<img alt="HTML5" src="https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white"/>
-<img alt="CSS3" src="https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white"/> 
-<img alt="JavaScript" src="https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E"/>
-<img alt="ReactJS" src="https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB"/>
-<img alt="NodeJS" src="https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white"/>
-<img alt="ExpressJS" src="https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB"/>
-<img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white"/>
-</div>
+| Layer | Tech |
+|---|---|
+| Frontend | React 18, React Router, Tailwind CSS, shadcn/ui (Radix), lucide icons, Vite |
+| Backend | Node.js, Express, Mongoose, JWT, bcrypt |
+| Data & media | MongoDB Atlas; images uploaded straight to AWS S3 via signed URLs |
+| Hosting | One Netlify site: static frontend + the Express API as a Netlify Function at `/api/*` |
 
+## Security
 
+- Only a post's author can edit, publish or delete it; drafts are only served to their author
+- Likes are toggled server-side (counts can't be inflated); search input is escaped
+- Upload URLs require login; profile images must come from the app's own bucket
+- JWTs expire after 7 days; emails are only returned to their owner
+- No secrets in the repo: credentials live in Netlify environment variables, and Google sign-in is verified with the public Firebase project id (no service-account key)
 
-<ul>
-  <li>Modern Blog Editor using Editor JS.</li>
-  <li>Google Authentication for Users.</li>
-  <li>Dynamic Blog Pages on dynamic URLs.</li>
-  <li>Search Page for Searching Blogs & users.</li>
-  <li>Dedicated Users Profile with their social links and written blogs.</li>
-  <li>Dedicated dashboard to manage blogs either published or draft.</li>
-  <li>Blog Post Analytics, editable and deletable.</li>
-  <li>Like interaction on Blogs with feature to comment on the blog.</li>
-  <li>Reply to comments (A nested Comment System).</li>
-  <li>Every interaction on site stores as a notification for their respective users.</li>
-  <li>Recent notification highlight separating them from old notifications.</li>
-  <li>Edit profile option to update social links, bio, and username.</li>
-  <li>User can also change login password from settings.</li>
-  <li>Mobile responsive with modern design and fade-in animation on pages.</li>
-</ul>
+## Performance
+
+- Writer-only pages (editor, dashboard, settings) and Firebase are lazy-loaded, so readers download about half the JavaScript
+- SVG icons instead of an icon font pack (CSS went from 595 KB to 33 KB)
+
+## Running locally
+
+```bash
+npm --prefix server install && npm --prefix client install
+# server/.env: DB_LOCATION, SECRECT_ACCESS_KEY, AWS_ACCESS_KEY, AWS_SECRET_ACCESS_KEY
+node server/server.js          # API on :3000
+npm --prefix client run dev    # app on :5173 (proxies /api to :3000)
+```
+
+## Project structure
+
+```
+client/                 React app (Vite)
+server/app.js           Express API
+server/Schema/          Mongoose models: User, Blog, Comment, Notification
+server/functions/api.js Express wrapped as a Netlify Function
+netlify.toml            Build, functions and redirects
+```

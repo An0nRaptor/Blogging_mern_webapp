@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Gelasio&family=Inter:wght@400;500&display=swap');
-@import "@flaticon/flaticon-uicons/css/all/all";
+/* Icons: SVG via components/Icon.jsx (the Flaticon font pack was ~1.8 MB). */
 
 @tailwind base;
 @tailwind components;
