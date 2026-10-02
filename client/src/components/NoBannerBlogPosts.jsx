@@ -1,23 +1,18 @@
 import { Link } from "react-router-dom";
 import { getDay } from "../common/date";
-import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
 
+// Numbered "Trending" list item.
 const MinimalBlogPost = ({ blog, index }) => {
-  let {title,blog_id: id,author: {personal_info: { fullName, username, profile_img }},publishedAt} = blog;
+  const { title, blog_id: id, author: { personal_info: { fullName, username } }, publishedAt } = blog;
 
   return (
-    <Link to={`/blog/${id}`} className="group flex gap-5 mb-6 rounded-lg -mx-2 px-2 py-2 transition-colors hover:bg-accent/40">
-      <h1 className="blog-index">{index < 10 ? "0" + (index + 1) : index}</h1>
-      <div>
-        <div className="flex gap-2 items-center mb-4">
-            <Avatar className="h-6 w-6">
-              <AvatarImage src={profile_img} />
-              <AvatarFallback className="text-xs">{fullName?.[0]}</AvatarFallback>
-            </Avatar>
-            <p className="line-clamp-1 text-sm text-muted-foreground">{fullName} @{username}</p>
-            <p className="min-w-fit text-sm text-muted-foreground">{getDay(publishedAt)}</p>
-        </div>
-        <h1 className="blog-title group-hover:text-primary transition-colors">{title}</h1>
+    <Link to={`/blog/${id}`} className="group flex gap-4 py-3">
+      <span className="blog-index w-10 flex-none">{String(index + 1).padStart(2, "0")}</span>
+      <div className="min-w-0">
+        <h3 className="line-clamp-2 font-display text-xl font-bold leading-snug text-black transition-colors group-hover:text-primary">{title}</h3>
+        <p className="mt-1 truncate text-sm text-muted-foreground">
+          <span className="capitalize">{fullName || username}</span> · {getDay(publishedAt)}
+        </p>
       </div>
     </Link>
   );

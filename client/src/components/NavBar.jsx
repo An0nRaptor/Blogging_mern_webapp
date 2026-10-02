@@ -127,7 +127,22 @@ const NavBar = () => {
           )}
         </div>
       </nav>
-      <Outlet />
+      <main className="min-h-[calc(100vh-80px)]">
+        <Outlet />
+      </main>
+      <footer className="site-footer border-t border-border">
+        <div className="container-page flex flex-col items-center justify-between gap-4 py-8 text-base text-muted-foreground sm:flex-row">
+          <Link to="/" className="flex items-center gap-2 !text-black">
+            <img src={logo} alt="" className="!h-6 !w-6" />
+            <span className="font-bold">Blogspace</span>
+          </Link>
+          <p className="text-center">
+            Built by <a href="https://my-portfoliosite07.netlify.app" className="font-medium underline">Rahul Yadav</a>
+            {" · "}
+            <a href="https://github.com/An0nRaptor/Blogging_mern_webapp" className="underline">Source on GitHub</a>
+          </p>
+        </div>
+      </footer>
     </>
   );
 };

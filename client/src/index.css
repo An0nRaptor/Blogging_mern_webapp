@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Gelasio&family=Inter:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Gelasio:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
 /* Icons: SVG via components/Icon.jsx (the Flaticon font pack was ~1.8 MB). */
 
 @tailwind base;
@@ -111,19 +111,20 @@
         @apply text-foreground border-r-2 border-primary pl-6 bg-accent/60 -ml-6 md:rounded-tl-lg md:rounded-bl-lg max-md:border-none;
     }
 
-    #textEditor h2, h2{
+    /* Only the editor's own headings; pages style their headings explicitly. */
+    #textEditor h2{
         @apply font-inter text-4xl leading-normal font-bold max-md:text-3xl max-md:leading-snug !important;
     }
 
-    #textEditor h3, h3 {
+    #textEditor h3 {
         @apply font-inter text-3xl leading-loose max-md:text-2xl max-md:leading-normal !important;
     }
 
-    #textEditor *, .blog-page-content *{
+    #textEditor *{
         @apply font-gelasio text-xl leading-10 md:text-2xl;
     }
 
-    #textEditor a, .blog-page-content a{
+    #textEditor a{
         @apply text-purple underline hover:opacity-50;
     }
 
@@ -136,7 +137,54 @@
     }
 
     .blog-index{
-        @apply text-4xl sm:text-3xl lg:text-5xl font-bold text-secondary leading-none;
+        @apply font-display text-3xl font-bold leading-none text-primary/25 lg:text-4xl;
+    }
+
+    /* ---------- Redesign ---------- */
+    .container-page{
+        @apply mx-auto w-full max-w-6xl px-[5vw] xl:px-0;
+    }
+    .display{
+        @apply font-display font-bold tracking-tight text-black;
+    }
+    .surface{
+        @apply rounded-2xl border border-border bg-white;
+    }
+
+    /* Article body: readable measure, rhythm and element styles */
+    .prose-blog{
+        @apply mx-auto max-w-[680px] text-black;
+    }
+    .prose-blog p{
+        @apply my-6 font-gelasio text-[19px] leading-[1.8] text-black/90 md:text-[20px];
+    }
+    .prose-blog h2{
+        @apply mt-12 mb-4 font-display text-3xl font-bold leading-tight md:text-[34px] !important;
+    }
+    .prose-blog h3{
+        @apply mt-10 mb-3 font-display text-2xl font-bold leading-snug md:text-[26px] !important;
+    }
+    .prose-blog ul, .prose-blog ol{
+        @apply my-6 pl-6 font-gelasio text-[19px] leading-[1.8] md:text-[20px];
+    }
+    .prose-blog li{
+        @apply my-2 pl-1;
+    }
+    .prose-blog a{
+        @apply text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary;
+    }
+    .prose-blog code{
+        @apply rounded bg-secondary px-1.5 py-0.5 font-mono text-[0.85em];
+    }
+    .prose-blog figure img{
+        @apply rounded-xl;
+    }
+    .prose-blog figcaption{
+        @apply mt-3 text-center text-sm text-muted-foreground;
+    }
+
+    .site-footer a{
+        @apply text-muted-foreground transition-colors hover:text-black;
     }
 }
 

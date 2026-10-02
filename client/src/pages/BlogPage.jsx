@@ -48,8 +48,6 @@ const BlogPage = () => {
        
         setBlog(blog)
 
-        console.log(blog);
-
 
         axios.post(import.meta.env.VITE_HOST + '/search-blog',{tag:blog.tags[0],limit:6,eliminate_blog:blog_id})
        
@@ -91,97 +89,90 @@ const BlogPage = () => {
       setTotalParentCommentsLoaded(0)
     }
 
-    return (
+    // ~225 words per minute across text blocks.
+    const readMinutes = (() => {
+      const blocks = content?.[0]?.blocks || [];
+      const text = blocks.map(b => [b.data?.text, ...(b.data?.items || []).map(it => (typeof it === "string" ? it : it?.content))].join(" ")).join(" ");
+      const words = text.replace(/<[^>]+>/g, " ").split(/s+/).filter(Boolean).length;
+      return Math.max(1, Math.round(words / 225));
+    })();
 
+    if (!loading && !blog?.content?.[0]) {
+      return (
+        <div className="container-page flex min-h-[60vh] flex-col items-center justify-center text-center">
+          <h1 className="font-display text-4xl font-bold">Post not found</h1>
+          <p className="mt-3 text-xl text-muted-foreground">It may have been removed, or the link is incorrect.</p>
+          <Link to="/" className="btn-dark mt-8">Back to home</Link>
+        </div>
+      );
+    }
+
+    return (
       <AnimationWrapper>
 
-        {loading ? <Loader/> : 
-        
+        {loading ? <Loader/> :
+
           <BlogContext.Provider value={{blog,setBlog,likedByUser,setLikedByUser,commentsWrapper,setCommentsWrapper,totalParentCommentsLoaded,setTotalParentCommentsLoaded}}>
-        
+
           <CommentsContainer/>
 
-        <div className="max-w-[900px] center py-10 max-lg:px-[5vw]">
-          <img src={banner} className="aspect-video"/>
-          <div className="mt-12">
-            <h2>
-                {title}
-            </h2>
-            <div className="flex max-sm:flex-col justify-between my-8 ">
-              <div className="flex gap-5 items-start">
-                  <img src={profile_img} className="w-12 h-12 rounded-full"/>
-                  <p className="capitalize">
-                  {fullName}
-                    <br/>
-                    @ <Link className="underline" to={`/user/${author_username}`}>
-                        {author_username}
-                    </Link>
+          <article className="pb-16">
+            <header className="container-page max-w-[760px] pt-10 md:pt-14">
+              {blog.tags?.[0] && (
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">{blog.tags[0]}</p>
+              )}
+              <h1 className="mt-3 font-display text-[2.4rem] font-bold leading-[1.1] tracking-tight text-black md:text-[3.2rem]">{title}</h1>
+              {blog.desc && <p className="mt-4 font-gelasio text-2xl leading-9 text-black/65">{blog.desc}</p>}
+
+              <div className="mt-8 flex items-center gap-4">
+                <Link to={`/user/${author_username}`} className="flex-none">
+                  <img src={profile_img} alt="" className="!h-12 !w-12 rounded-full" />
+                </Link>
+                <div className="min-w-0">
+                  <Link to={`/user/${author_username}`} className="block truncate text-xl font-semibold capitalize text-black hover:text-primary">{fullName}</Link>
+                  <p className="text-base text-muted-foreground">
+                    {getDay(publishedAt)} · {readMinutes} min read · {blog.activity?.total_reads || 0} reads
                   </p>
+                </div>
               </div>
-              <p className="text-dark-grey opacity-75 max-sm:mt-6 max-sm:ml-12 max-sm:pl-5">
-                Published on {getDay(publishedAt)}
-              </p>
-              <div >
+            </header>
 
-              </div>
-            </div>
-          </div>
-
-          <BlogInteraction/>
-          
-            {/* Blog Content will go here */}
-
-            <div className="my-12 font-gelasio blog-page-content">
-
-            {
-              content[0].blocks.map((block,i)=>{
-
-                return(
-                  <div key={i} className="my-4 md:my-8">
-
-                    <BlogContent block={block}/>
-
-                  </div>
-                )
-              })
-            }
-
+            <div className="container-page mt-10 max-w-[1000px]">
+              <img src={banner} alt="" className="!h-auto aspect-video rounded-2xl" />
             </div>
 
-          <BlogInteraction/>
+            <div className="container-page mt-8 max-w-[760px]">
+              <BlogInteraction/>
+              <div className="prose-blog mt-6">
+                {content[0].blocks.map((block, i) => <BlogContent key={i} block={block} />)}
+              </div>
+              <div className="mt-12">
+                <BlogInteraction/>
+              </div>
+            </div>
+          </article>
 
-          {
-            similarBlogs != null && similarBlogs.length ? <>
-
-              <h1 className="text-2xl mt-14 mb-10 font-medium"></h1> 
-
-                {
-                  similarBlogs.map((blog,i)=>{
-
-                      let {author:{personal_info}} = blog;
-
-                      return <AnimationWrapper key={i} transition={{duration:1,delay: i*0.08}}>
-
-                        <BlogPostCard content={blog} author={personal_info}/>
-
-                      </AnimationWrapper>
-
-                  })
-                }
-
-            </> : " "
-          }
-          
-          </div>
+          {similarBlogs != null && similarBlogs.length ? (
+            <div className="border-t border-border bg-secondary/40 py-14">
+              <div className="container-page">
+                <h2 className="font-display text-3xl font-bold">More like this</h2>
+                <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {similarBlogs.slice(0, 3).map((b, i) => (
+                    <AnimationWrapper key={b.blog_id} transition={{ duration: 0.6, delay: i * 0.08 }}>
+                      <BlogPostCard variant="card" content={b} author={b.author.personal_info} />
+                    </AnimationWrapper>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : null}
 
         </BlogContext.Provider>
 
         }
 
       </AnimationWrapper>
-
-      
-  )
+    )
 }
 
 export default BlogPage;

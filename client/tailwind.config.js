@@ -63,7 +63,8 @@ export default {
         extend: {
             fontFamily: {
               inter: ["'Inter'", "sans-serif"],
-              gelasio: ["'Gelasio'", "serif"]
+              gelasio: ["'Gelasio'", "serif"],
+              display: ["'Fraunces'", "'Gelasio'", "serif"]
             },
             borderRadius: {
               lg: 'var(--radius)',

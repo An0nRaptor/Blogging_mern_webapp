@@ -5,7 +5,9 @@ import { useState } from "react"
 export let activeTabLineRef;
 export let activeTabRef;
 
-const InPageNavigation = ({ routes, defaultHidden=[], defaultActiveIndex = 0, children}) => {
+// defaultHidden tabs are only shown below the "hideFrom" breakpoint (their
+// content is shown elsewhere on wider screens, e.g. a sidebar).
+const InPageNavigation = ({ routes, defaultHidden=[], defaultActiveIndex = 0, hideFrom = "md", children}) => {
 
     const [inPageNavIndex ,setinPageNavIndex] = useState(defaultActiveIndex);
     
@@ -29,7 +31,7 @@ const InPageNavigation = ({ routes, defaultHidden=[], defaultActiveIndex = 0, ch
 
     useEffect(()=>{
 
-      if(width > 766 && inPageNavIndex != defaultActiveIndex){
+      if(width > (hideFrom === "lg" ? 1023 : 766) && inPageNavIndex != defaultActiveIndex){
 
         changePageState(activeTabRef.current,defaultActiveIndex)
       }
@@ -51,17 +53,17 @@ const InPageNavigation = ({ routes, defaultHidden=[], defaultActiveIndex = 0, ch
 
   return (
     <>
-      <div className="relative mb-8 bg-white border-b border-grey flex flex-nowrap overflow-x-auto">
+      <div className="relative mb-6 bg-white border-b border-border flex flex-nowrap overflow-x-auto">
         {routes.map((route, i) => {
           return (
-            <button ref={i == defaultActiveIndex ? activeTabRef : null } key={i} className={"p-4 px-5 capitalize " 
+            <button ref={i == defaultActiveIndex ? activeTabRef : null } key={i} className={"p-4 px-5 capitalize font-medium " 
             + (inPageNavIndex == i ? "text-black" : 
-            "text-dark-grey ") + (defaultHidden.includes(route) ? " md:hidden " : " " )} onClick={(e)=>{changePageState(e.target,i)}}>
+            "text-dark-grey ") + (defaultHidden.includes(route) ? (hideFrom === "lg" ? " lg:hidden " : " md:hidden ") : " " )} onClick={(e)=>{changePageState(e.target,i)}}>
                 {route}
             </button>
           )
         })}
-        <hr ref={activeTabLineRef} className="absolute bottom-0 duration-300"/>
+        <hr ref={activeTabLineRef} className="absolute bottom-0 h-0.5 border-0 bg-primary duration-300"/>
 
       </div>
 

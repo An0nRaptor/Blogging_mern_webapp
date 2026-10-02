@@ -1,4 +1,5 @@
 import axios from "axios";
+import { Link } from "react-router-dom";
 import AnimationWrapper from "../common/PageAnimation";
 import InPageNavigation from "../components/InPageNavigation";
 import { useEffect, useState } from "react";
@@ -31,8 +32,6 @@ const HomePage = () => {
 
     axios.post(import.meta.env.VITE_HOST + "/latest-blogs",{page})
       .then(async({ data }) => {
-
-        console.log(data.blogs);
         
         let formattedData = await filterPaginationData({
 
@@ -43,7 +42,6 @@ const HomePage = () => {
             countRoute:"/all-latest-blogs-count"
 
         })
-        console.log(formattedData);
 
         setBlogs(formattedData);
 
@@ -74,7 +72,6 @@ const HomePage = () => {
             data_to_send:{tag:pageState} 
 
         })
-        console.log(formattedData);
 
         setBlogs(formattedData);
     }).catch((err)=>{
@@ -87,7 +84,6 @@ const HomePage = () => {
 
     
     let category = e.target.innerText.toLowerCase();
-    console.log(category);
     setBlogs(null);
 
     if(pageState == category){
@@ -117,102 +113,101 @@ const HomePage = () => {
   }, [pageState]);
 
 
+  const isHome = pageState === "home";
+  const results = blogs?.results || [];
+  const featured = isHome && results.length ? results[0] : null;
+  const gridPosts = featured ? results.slice(1) : results;
+
+  const sidebar = (
+    <div className="flex flex-col gap-6">
+      <div className="surface p-6">
+        <h2 className="font-display text-xl font-bold">Explore topics</h2>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {categories.map((category, i) => (
+            <button key={i} onClick={loadBlogByCategory}>
+              <Badge variant={pageState == category ? "active" : "default"} className="cursor-pointer px-3.5 py-1.5 text-base capitalize">
+                {category}
+              </Badge>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="surface p-6">
+        <h2 className="flex items-center gap-2 font-display text-xl font-bold">
+          Trending <TrendingUp className="h-4 w-4 text-primary" />
+        </h2>
+        <div className="mt-2 divide-y divide-border">
+          {trendingBlogs == null ? <Loader /> : trendingBlogs.length ? trendingBlogs.map((blog, i) => (
+            <MinimalBlogPost key={i} blog={blog} index={i} />
+          )) : <NoDataMessage message="No trending blogs" />}
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <AnimationWrapper>
-      <section className="h-cover flex justify-center gap-10">
-        {/* Latest blogs */}
-        <div className="w-full">
-          <InPageNavigation
-            routes={[pageState, "trending blogs"]}
-            defaultHidden={["trending blogs"]}
-          >
-            <>
-              {blogs == null ? (
-                <Loader />
-              
-              ) : (
-                  blogs.results.length ? blogs.results.map((blog, i) => {
-                  return (
-                    <AnimationWrapper
-                      transition={{ duration: 1, delay: i * 0.1 }}
-                      key={i}>
-                      <BlogPostCard
-                        content={blog}
-                        author={blog.author.personal_info}
-                      />
-                    </AnimationWrapper>
-                  );
-                }) : <NoDataMessage message="No blogs published"/>
-              )}
-
-              <LoadMoreDataBtn state={blogs} fetchDataFun={(pageState == "home" ? fetchLatestBlogs : fetchBlogsbyCategory)}/>
-            </>
-
-            {trendingBlogs == null ? (
-
-              <Loader />
-            
-            ) : (
-
-              trendingBlogs.length ? trendingBlogs.map((blog, i) => {
-            
-                return (
-                  <AnimationWrapper
-                    transition={{ duration: 1, delay: i * 0.1 }}
-                    key={i}>
-                    <MinimalBlogPost blog={blog} index={i} />
-                  </AnimationWrapper>
-                );
-              }) : <NoDataMessage message="No trending blogs"/>
-            )}
-          </InPageNavigation>
-        </div>
-
-        {/*  Filters and trending blogs*/}
-        <div className="min-w-[40%] lg:min-w-[400px] max-w-min border-l border-border pl-8 pt-3 max-md:hidden ">
-          <div className="flex flex-col gap-10 ">
-            <div>
-              <h1 className="font-medium text-xl mb-8">
-                Stories from all interests
-              </h1>
-
-              <div className="flex gap-3 flex-wrap">
-                {categories.map((category, i) => {
-                  return (
-                    <button key={i} onClick={loadBlogByCategory}>
-                      <Badge variant={pageState == category ? "active" : "default"} className="cursor-pointer text-base px-4 py-1.5">
-                        {category}
-                      </Badge>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
-              <h1 className="font-medium text-xl mb-8 flex items-center gap-2">
-                Trending <TrendingUp className="h-4 w-4 text-primary" />
-              </h1>
-              {trendingBlogs == null ? (
-                <Loader />
-
-              ) : (
-
-              trendingBlogs.length ? trendingBlogs.map((blog, i) => {
-                  return (
-                    <AnimationWrapper
-                      transition={{ duration: 1, delay: i * 0.1 }}
-                      key={i}
-                    >
-                      <MinimalBlogPost blog={blog} index={i} />
-                    </AnimationWrapper>
-                  );
-                }) : <NoDataMessage message="No trending blogs"/>
-              )}
+      {isHome && (
+        <div className="relative overflow-hidden border-b border-border bg-[radial-gradient(ellipse_80%_70%_at_20%_0%,hsl(var(--accent)),transparent_70%)]">
+          <div className="container-page py-14 md:py-20">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Blogspace</p>
+            <h1 className="mt-4 max-w-3xl font-display text-[2.6rem] font-bold leading-[1.08] tracking-tight text-black md:text-6xl">
+              Read. Write. Share ideas that matter.
+            </h1>
+            <p className="mt-5 max-w-2xl font-gelasio text-2xl leading-9 text-black/70">
+              A home for thoughtful writing on technology, travel, film and more. Publish rich posts, save drafts and join the conversation.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/editor" className="btn-dark">Start writing</Link>
+              <a href="#stories" className="btn-light">Explore stories</a>
             </div>
           </div>
         </div>
-      </section>
+      )}
+
+      <div id="stories" className="container-page scroll-mt-24 py-10 md:py-14">
+        <div className="flex gap-10">
+          <div className="min-w-0 flex-1">
+            {!isHome && (
+              <div className="mb-6 flex items-center justify-between">
+                <h1 className="font-display text-3xl font-bold capitalize">#{pageState}</h1>
+                <button onClick={() => { setBlogs(null); setPageState("home"); }} className="text-base font-medium text-primary hover:underline">All stories</button>
+              </div>
+            )}
+            <InPageNavigation routes={[isHome ? "latest stories" : pageState, "trending"]} defaultHidden={["trending"]} hideFrom="lg">
+              <>
+                {blogs == null ? (
+                  <Loader />
+                ) : results.length ? (
+                  <div className="flex flex-col gap-6 pt-2">
+                    {featured && (
+                      <AnimationWrapper transition={{ duration: 0.6 }}>
+                        <BlogPostCard variant="featured" content={featured} author={featured.author.personal_info} />
+                      </AnimationWrapper>
+                    )}
+                    <div className="grid gap-6 sm:grid-cols-2">
+                      {gridPosts.map((blog, i) => (
+                        <AnimationWrapper key={blog.blog_id} transition={{ duration: 0.6, delay: i * 0.08 }}>
+                          <BlogPostCard variant="card" content={blog} author={blog.author.personal_info} />
+                        </AnimationWrapper>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <NoDataMessage message="No stories published yet" />
+                )}
+                <LoadMoreDataBtn state={blogs} fetchDataFun={isHome ? fetchLatestBlogs : fetchBlogsbyCategory} />
+              </>
+
+              <div className="pt-2">{sidebar}</div>
+            </InPageNavigation>
+          </div>
+
+          <aside className="w-[340px] flex-none max-lg:hidden">
+            <div className="sticky top-[104px]">{sidebar}</div>
+          </aside>
+        </div>
+      </div>
     </AnimationWrapper>
   );
 };
