@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import {UserContext} from "../App"
-import toast,{Toaster} from "react-hot-toast";
+import toast from "react-hot-toast";
 import { BlogContext } from "../pages/BlogPage";
 import axios from "axios";
 
@@ -87,7 +87,7 @@ const CommentField = ({ action, index=undefined,replyingTo=undefined,setIsReplyi
 
   return (
     <>
-    <Toaster/>
+
       <textarea
         value={comment}
         onChange={(e) => setComment(e.target.value)}

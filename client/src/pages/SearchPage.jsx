@@ -9,7 +9,7 @@ import {filterPaginationData} from "../common/FilterPaginationData";
 import NoDataMessage from "../components/NoDataComponent";
 import LoadMoreDataBtn from "../components/LoadMoreDataBtn";
 import UserCardComponent from "../components/UserCardComponent";
-import Icon from "../components/Icon";
+import { useDocumentTitle } from "../common/theme";
 
 const SearchPage = () => {
 
@@ -17,9 +17,11 @@ const SearchPage = () => {
     let [blogs,setBlogs] = useState(null);
     let [users,setUsers] = useState(null);
 
+    useDocumentTitle(`Search: ${query}`);
+
     const searchBlogs = ({page = 1, create_new_arr = false})=>{
 
-        axios.post(import.meta.env.VITE_HOST + "/search-blogs",{query,page})
+        axios.post(import.meta.env.VITE_HOST + "/search-blog",{query,page,limit:5})
         
         .then(async({ data }) => {
           
@@ -79,7 +81,7 @@ const SearchPage = () => {
                             <UserCardComponent user={user}/>
                             </AnimationWrapper>
                         })
-                        : <NoDataMessage message="No user found"/>
+                        : <NoDataMessage message="No writers found"/>
                     }
                 </>
             )
@@ -88,47 +90,42 @@ const SearchPage = () => {
   
   return (
 
-    <section className="h-cover flex justify-center gap-10"> 
-
-        <div className="w-full">
-
-            <InPageNavigation routes={[`Search Results from "${query}"`, "Accounts Matched"]} defaultHidden={["Accounts Matched"]}>
-
-            <>
-              {blogs == null ? (
-              
-                <Loader />
-              
-              ) : (
-                  blogs.results.length ? blogs.results.map((blog, i) => {
-                  return (
-                    <AnimationWrapper
-                      transition={{ duration: 1, delay: i * 0.1 }}
-                      key={i}>
-                      <BlogPostCard
-                        content={blog}
-                        author={blog.author.personal_info}/>
-                    </AnimationWrapper>
-                  );
-
-                }) : <NoDataMessage message="No blogs published"/>
-
-              )}
-
-              <LoadMoreDataBtn state={blogs} fetchDataFun={searchBlogs}/>
-            </>
-            <UserCardWrapper/>
-            </InPageNavigation>
-
+    <div className="container-page py-10 md:py-14">
+        <div className="border-b border-black pb-4">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">Search results</p>
+            <h1 className="mt-2 font-display text-5xl font-semibold tracking-tight">“{query}”</h1>
         </div>
-        <div className="min-w-[40%] lg:min-w-[350px] max-w-min border-1 border-grey pl-8 pt-3 max-md:hidden">
 
-                <h1 className="font-medium text-xl mb-8">User related to search
-                    <Icon name="fi-rr-user" className="mt-1 ml-1" />
-                </h1>
-                <UserCardWrapper/>
+        <div className="mt-8 flex gap-14">
+            <div className="min-w-0 flex-1">
+                <InPageNavigation routes={["Stories", "Writers"]} defaultHidden={["Writers"]}>
+                    <>
+                    {blogs == null ? (
+                        <Loader />
+                    ) : (
+                        blogs.results.length ? blogs.results.map((blog, i) => {
+                            return (
+                                <AnimationWrapper
+                                    transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.05 }}
+                                    key={i}>
+                                    <BlogPostCard
+                                        content={blog}
+                                        author={blog.author.personal_info}/>
+                                </AnimationWrapper>
+                            );
+                        }) : <NoDataMessage message="No stories match your search"/>
+                    )}
+                    <LoadMoreDataBtn state={blogs} fetchDataFun={searchBlogs}/>
+                    </>
+                    <UserCardWrapper/>
+                </InPageNavigation>
+            </div>
+            <aside className="w-[320px] flex-none max-md:hidden">
+                <h2 className="border-b border-black pb-3 text-sm font-semibold uppercase tracking-[0.16em] text-black">Writers</h2>
+                <div className="mt-2"><UserCardWrapper/></div>
+            </aside>
         </div>
-    </section>
+    </div>
 
 
   )

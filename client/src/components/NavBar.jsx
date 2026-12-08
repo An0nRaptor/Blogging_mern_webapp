@@ -4,15 +4,17 @@ import { Link, Outlet, useNavigate } from "react-router-dom";
 import { UserContext } from "../App";
 import UserNavigationPanel from "./UserNavigationPanel";
 import axios from "axios";
-import { Search } from "lucide-react";
+import { Search, Sun, Moon, Bookmark, Rss } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
 import { DropdownMenu, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import Icon from "./Icon";
+import { useTheme } from "../common/theme";
 
 const NavBar = () => {
   const [searchVisibility, setShowSearchVisibility] = useState(false);
+  const { dark, toggle: toggleTheme } = useTheme();
 
   let navigate = useNavigate();
 
@@ -55,28 +57,29 @@ const NavBar = () => {
     <>
       <nav className="navbar z-50">
         <Link to="/" className="flex flex-none items-center gap-2" aria-label="Blogspace home">
-          <img src={logo} alt="" className="w-9" />
-          <span className="hidden text-xl font-bold tracking-tight text-black sm:inline">Blogspace</span>
+          <img src={logo} alt="" className="w-8 dark:invert" />
+          <span className="hidden font-display text-[26px] font-semibold tracking-tight text-black sm:inline">Blogspace</span>
         </Link>
 
 
         <div
           className={
-            "absolute mt-0.5 bg-white w-full left-0 top-full border-gray py-4 px-[5vw] md:border-0 md:relative md:block md:inset-0 md:p-0 md:w-auto md:show " +
+            "absolute mt-0.5 bg-background w-full left-0 top-full border-b border-border py-4 px-[5vw] md:border-0 md:relative md:block md:inset-0 md:p-0 md:w-auto md:show " +
             (searchVisibility ? "show" : "hide")
           }>
 
           <div className="relative">
             <Input
-              type="text"
-              placeholder="Search"
-              className="w-full md:w-72 rounded-full pl-12 pr-6 bg-secondary/70"
+              type="search"
+              placeholder="Search stories and writers"
+              aria-label="Search stories and writers"
+              className="w-full md:w-72 rounded-full pl-12 pr-6 bg-secondary/70 border-transparent"
               onKeyDown={handleSearchFunc}
             />
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
           </div>
         </div>
-        <div className="flex items-center gap-3 md:gap-6 ml-auto">
+        <div className="flex items-center gap-2 md:gap-4 ml-auto">
           <Button
             variant="light"
             size="icon"
@@ -88,10 +91,23 @@ const NavBar = () => {
             <Icon name="fi-rr-file-edit" />
             <p>Write</p>
           </Link>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+            title={dark ? "Light theme" : "Dark theme"}>
+            {dark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+          </Button>
 
           {access_token ? (
             <>
-              <Link to="/dashboard/notifications">
+              <Button asChild variant="ghost" size="icon" className="max-sm:hidden">
+                <Link to="/reading-list" aria-label="Reading list" title="Reading list">
+                  <Bookmark className="h-[18px] w-[18px]" />
+                </Link>
+              </Button>
+              <Link to="/dashboard/notifications" aria-label="Notifications">
                 <Button variant="light" size="icon" className="relative">
                   <Icon name="fi-rr-bell" className="text-xl" />
                   {
@@ -127,20 +143,26 @@ const NavBar = () => {
           )}
         </div>
       </nav>
-      <main className="min-h-[calc(100vh-80px)]">
+      <main className="min-h-[calc(100vh-72px)]">
         <Outlet />
       </main>
-      <footer className="site-footer border-t border-border">
-        <div className="container-page flex flex-col items-center justify-between gap-4 py-8 text-base text-muted-foreground sm:flex-row">
-          <Link to="/" className="flex items-center gap-2 !text-black">
-            <img src={logo} alt="" className="!h-6 !w-6" />
-            <span className="font-bold">Blogspace</span>
-          </Link>
-          <p className="text-center">
-            Built by <a href="https://my-portfoliosite07.netlify.app" className="font-medium underline">Rahul Yadav</a>
-            {" · "}
-            <a href="https://github.com/An0nRaptor/Blogging_mern_webapp" className="underline">Source on GitHub</a>
-          </p>
+      <footer className="site-footer mt-10 border-t border-border">
+        <div className="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <Link to="/" className="flex items-center gap-2 !text-black">
+              <img src={logo} alt="" className="!h-6 !w-6 dark:invert" />
+              <span className="font-display text-2xl font-semibold">Blogspace</span>
+            </Link>
+            <p className="mt-2 max-w-sm text-base text-muted-foreground">Stories on technology, travel, film and everything in between.</p>
+          </div>
+          <div className="flex flex-col gap-2 text-base text-muted-foreground sm:items-end">
+            <a href="/rss.xml" className="flex items-center gap-1.5"><Rss className="h-3.5 w-3.5" /> RSS feed</a>
+            <p>
+              Built by <a href="https://my-portfoliosite07.netlify.app" className="font-medium underline">Rahul Yadav</a>
+              {" · "}
+              <a href="https://github.com/An0nRaptor/Blogging_mern_webapp" className="underline">Source on GitHub</a>
+            </p>
+          </div>
         </div>
       </footer>
     </>

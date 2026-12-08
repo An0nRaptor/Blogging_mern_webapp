@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { UserContext } from "../App";
 import { getDay } from "../common/date";
-import { Toaster,toast } from "react-hot-toast";
+import { toast } from "react-hot-toast";
 import CommentField from "./CommentField";
 import { useState } from "react";
 import { BlogContext } from "../pages/BlogPage";
@@ -203,7 +203,7 @@ const CommentCard = ({ leftVal, index, commentData }) => {
  
   return (
     <>
-    <Toaster/>
+
     <div className="w-full" style={{ paddingLeft: `${leftVal * 10}px` }}>
       <div className="my-5 p-6 rounded-md border border-grey">
         <div className="flex gap-3 items-center mb-8">

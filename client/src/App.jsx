@@ -10,6 +10,7 @@ import ProfilePage from "./pages/ProfilePage";
 import BlogPage from "./pages/BlogPage";
 import SideNav from "./components/SideNav";
 import Loader from "./components/loader.component";
+import { Toaster } from "react-hot-toast";
 
 // Writer-only pages load on demand, so readers don't download the editor.
 const EditorPage = lazy(() => import("./pages/EditorPage"));
@@ -17,6 +18,7 @@ const ChangePassword = lazy(() => import("./pages/ChangePassword"));
 const EditProfilePage = lazy(() => import("./pages/EditProfilePage"));
 const NotificationsPage = lazy(() => import("./pages/NotificationsPage"));
 const ManageBlogs = lazy(() => import("./components/ManageBlogs"));
+const ReadingListPage = lazy(() => import("./pages/ReadingListPage"));
 
 export const UserContext = createContext({});
 
@@ -35,6 +37,11 @@ const App = () => {
   return (
 
     <UserContext.Provider value={{ userAuth, setUserAuth }}>
+      {/* One toaster for the whole app, styled by the theme. */}
+      <Toaster
+        position="bottom-center"
+        toastOptions={{ style: { background: "hsl(var(--popover))", color: "hsl(var(--popover-foreground))", border: "1px solid hsl(var(--border))", fontSize: "15px" } }}
+      />
       <Suspense fallback={<Loader />}>
       <Routes>
         <Route path="/editor" element={<EditorPage />} />
@@ -54,6 +61,7 @@ const App = () => {
           <Route path="search/:query" element={<SearchPage />} />
           <Route path="user/:id" element={<ProfilePage />} />
           <Route path="blog/:blog_id" element={<BlogPage />} />
+          <Route path="reading-list" element={<ReadingListPage />} />
           <Route path="*" element={<PageNotFound />} />
         </Route>
       </Routes>

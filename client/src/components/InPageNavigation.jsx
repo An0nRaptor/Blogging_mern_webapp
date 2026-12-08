@@ -7,7 +7,7 @@ export let activeTabRef;
 
 // defaultHidden tabs are only shown below the "hideFrom" breakpoint (their
 // content is shown elsewhere on wider screens, e.g. a sidebar).
-const InPageNavigation = ({ routes, defaultHidden=[], defaultActiveIndex = 0, hideFrom = "md", children}) => {
+const InPageNavigation = ({ routes, defaultHidden=[], defaultActiveIndex = 0, hideFrom = "md", barClassName = "", children}) => {
 
     const [inPageNavIndex ,setinPageNavIndex] = useState(defaultActiveIndex);
     
@@ -53,7 +53,7 @@ const InPageNavigation = ({ routes, defaultHidden=[], defaultActiveIndex = 0, hi
 
   return (
     <>
-      <div className="relative mb-6 bg-white border-b border-border flex flex-nowrap overflow-x-auto">
+      <div className={"relative mb-6 border-b border-border flex flex-nowrap overflow-x-auto " + barClassName}>
         {routes.map((route, i) => {
           return (
             <button ref={i == defaultActiveIndex ? activeTabRef : null } key={i} className={"p-4 px-5 capitalize font-medium " 

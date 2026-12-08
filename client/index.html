@@ -3,12 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Blogspace · Read, write and share ideas</title>
-    <meta name="description" content="Blogspace is a blogging platform: write rich posts, save drafts, follow trending stories and discuss with nested comments." />
-    <meta name="theme-color" content="#7c3aed" />
+    <title>Blogspace · Stories worth your time</title>
+    <meta name="description" content="Blogspace is a place to read and write long-form stories on technology, travel, film and more." />
+    <meta name="theme-color" content="#f9f8f5" />
     <!-- Google profile photos refuse hotlinked requests that carry a referrer. -->
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Blogspace" href="/rss.xml" />
+
+    <!-- Default link preview. Post pages get their own from the og edge function. -->
+    <meta property="og:site_name" content="Blogspace" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Blogspace · Stories worth your time" />
+    <meta property="og:description" content="Read and write long-form stories on technology, travel, film and more." />
+    <meta property="og:image" content="https://blogging-mern-webapp.netlify.app/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+    />
+
+    <!-- Apply the saved (or system) theme before paint, so there's no flash. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          if (dark) document.documentElement.classList.add("dark");
+          document.querySelector('meta[name="theme-color"]').content = dark ? "#131210" : "#f9f8f5";
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

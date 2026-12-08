@@ -2,7 +2,6 @@ import { useContext, useEffect, useState } from "react"
 import axios from "axios"
 import {UserContext} from "../App"
 import { filterPaginationData } from "../common/FilterPaginationData"
-import { Toaster } from "react-hot-toast"
 import InPageNavigation from "./InPageNavigation"
 import Loader from "./loader.component"
 import NoDataMessage from "./NoDataComponent"
@@ -108,7 +107,7 @@ const ManageBlogs = () => {
 
         <>
             <h1 className="max-md:hidden ">Manage Blogs</h1>
-            <Toaster/>
+
             <div className="relative max-md:mt-5 md:mt-8 mb-10">
             <input type="search" className="w-full bg-grey p-4 pl-12 rounded-full placeholder:text-dark-grey" placeholder="Search Blogs" onChange={handleChange} onKeyDown={handleSearch}/>
                 <Icon name="fi-rr-search" className="absolute right-[10%] md:pointer-events-none md:left-5 top-1/2 -translate-y-1/2 text-xl text-dark-grey" />

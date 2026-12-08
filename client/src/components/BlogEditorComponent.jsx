@@ -4,7 +4,7 @@ import AnimationWrapper from "../common/PageAnimation";
 import BlogBannerImg from "../imgs/blog banner.png";
 import { uploadImage } from "../common/Aws";
 import { useContext, useEffect, useRef } from "react";
-import {Toaster,toast} from "react-hot-toast";
+import { toast } from "react-hot-toast";
 import { EditorContext } from "../pages/EditorPage";
 import EditorJS from "@editorjs/editorjs";
 import {tools} from "./ToolsComponent";
@@ -204,7 +204,7 @@ const BlogEditor = () => {
     <>
       <nav className="navbar">
         <Link to="/" className="flex-none w-10 ">
-          <img src={logo} />
+          <img src={logo} alt="Blogspace home" className="dark:invert" />
         </Link>
         <p className="max-md:hidden text-black line-clamp-1 w-full">{title.length ? title : "New Blog"}</p>
         <div className="flex gap-4 ml-auto">
@@ -212,7 +212,7 @@ const BlogEditor = () => {
           <button className="btn-light" onClick={handleSaveDraft}>Save Draft</button>
         </div>
       </nav>
-      <Toaster/>
+
       <AnimationWrapper>
       <section>
         <div className="mx-auto max-w-[900px] w-full">
@@ -220,7 +220,7 @@ const BlogEditor = () => {
             <label htmlFor="uploadBanner">
               <img 
               // ref ={blogBannerRef}
-               src={banner} className="z-20"
+               src={banner} alt="" className={"z-20 " + (!banner ? "dark:invert dark:opacity-60" : "")}
                 onError={handleError}/>
               <input
                 id="uploadBanner"
@@ -233,7 +233,7 @@ const BlogEditor = () => {
         <textarea 
           defaultValue={title}
         placeholder="Blog Title"
-         className="text-4xl font-medium w-full h-20 outline-none resize-none mt-10 leading-tight placeholder:opacity-40 "
+         className="font-display text-5xl font-semibold tracking-tight text-black bg-transparent w-full h-20 outline-none resize-none mt-10 leading-tight placeholder:opacity-40 "
          onKeyDown={handleTitleKeyDown} onChange={handleTitleChange}>
 
         </textarea>

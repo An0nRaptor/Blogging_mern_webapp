@@ -14,6 +14,8 @@ import LoadMoreDataBtn from "../components/LoadMoreDataBtn";
 import PageNotFound from "./PageNotFound";
 import { Avatar, AvatarImage, AvatarFallback } from "../components/ui/avatar";
 import { Button } from "../components/ui/button";
+import FollowButton from "../components/FollowButton";
+import { useDocumentTitle, titleCase } from "../common/theme";
 
 export const profileDataStructure = {
 
@@ -44,11 +46,13 @@ const ProfilePage = () => {
 
 
   let {personal_info: { fullName, username: profile_username, profile_img, bio },
-      account_info: { total_posts, total_reads },
+      account_info: { total_posts, total_reads, total_followers },
       social_links,joinedAt} = profile;
 
 
   let {userAuth:{username}} = useContext(UserContext)
+
+  useDocumentTitle(titleCase(fullName));
 
   const fetchUserProfile = () => {
     
@@ -95,7 +99,6 @@ const ProfilePage = () => {
 
         formattedData.user_id = user_id
 
-        console.log(formattedData);
         setBlogs(formattedData)
 
 
@@ -134,63 +137,73 @@ const ProfilePage = () => {
         <AnimationWrapper>
           {loading ? <Loader/> :  
           profile_username.length ? 
-            <section className="h-cover md:flex flex-row-reverse items-start gap-5 min-[1100px]:gap-12">
-              <div className="flex flex-col max-md:items-center gap-5 min-2-[250px] md:w-[50%] md:pl-8 md:border-l border-border md:top-[100px] md:py-10">
-                  <Avatar className="w-48 h-48 md:w-32 md:h-32">
-                    <AvatarImage src={profile_img} />
-                    <AvatarFallback className="text-4xl">{fullName?.[0]}</AvatarFallback>
-                  </Avatar>
-                <h1 className="text-2xl font-medium ">@{profile_username}</h1>
-                <p className="text-xl capitalize h-6">{fullName}</p>
-                <p className="text-muted-foreground">{total_posts.toLocaleString()} Blogs · {total_reads.toLocaleString()} Reads</p>
-                <div className="flex gap-4 mt-2">
-
-                  {
-                    profileId == username ? <Button asChild variant="light" size="sm">
-                      <Link to="/settings/edit-profile">Edit Profile</Link>
-                  </Button> : " "
-                }
-
+            <div className="container-page max-w-[1000px] py-12 md:py-16">
+              <div className="flex flex-col gap-6 border-b border-black pb-8 sm:flex-row sm:items-center">
+                <Avatar className="h-28 w-28 flex-none sm:h-32 sm:w-32">
+                  <AvatarImage src={profile_img} />
+                  <AvatarFallback className="text-4xl">{fullName?.[0]}</AvatarFallback>
+                </Avatar>
+                <div className="min-w-0 flex-1">
+                  <h1 className="font-display text-5xl font-semibold capitalize tracking-tight">{fullName}</h1>
+                  <p className="mt-1 text-xl text-muted-foreground">@{profile_username}</p>
+                  <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-base text-muted-foreground">
+                    <span><strong className="font-semibold text-black">{(total_followers || 0).toLocaleString()}</strong> {total_followers === 1 ? "follower" : "followers"}</span>
+                    <span><strong className="font-semibold text-black">{total_posts.toLocaleString()}</strong> {total_posts === 1 ? "story" : "stories"}</span>
+                    <span><strong className="font-semibold text-black">{total_reads.toLocaleString()}</strong> {total_reads === 1 ? "read" : "reads"}</span>
+                  </p>
                 </div>
-                <AboutUser bio={bio} social_links={social_links} joinedAt={joinedAt} className="max-md:hidden"/>
-
-              </div>
-              <div className="max-md:mt-12 w-full ">
-
-              <InPageNavigation
-                routes={["Blogs Published", "About"]}
-                defaultHidden={["About"]}>
-          
-            <>
-              {blogs == null ? (
-                <Loader />
-              
-              ) : (
-                  blogs.results.length ? blogs.results.map((blog, i) => {
-                  return (
-                    <AnimationWrapper
-                      transition={{ duration: 1, delay: i * 0.1 }}
-                      key={i}>
-                      <BlogPostCard
-                        content={blog}
-                        author={blog.author.personal_info}
-                      />
-                    </AnimationWrapper>
-                  );
-                }) : <NoDataMessage message="No blogs published"/>
-              )}
-
-              <LoadMoreDataBtn state={blogs} fetchDataFun={getBlogs}/>
-            </>
-
-              <AboutUser bio={bio} social_links={social_links} joinedAt={joinedAt}/>
-        
-          </InPageNavigation>
-
+                <div className="flex gap-3">
+                  {profileId == username ? (
+                    <Button asChild variant="light" size="sm">
+                      <Link to="/settings/edit-profile">Edit profile</Link>
+                    </Button>
+                  ) : (
+                    <FollowButton
+                      username={profile_username}
+                      size="default"
+                      onChange={n => setProfile(p => ({ ...p, account_info: { ...p.account_info, total_followers: n } }))}
+                    />
+                  )}
+                </div>
               </div>
 
+              <div className="mt-8 md:flex md:gap-14">
+                <div className="min-w-0 flex-1">
+                  <InPageNavigation
+                    routes={["Stories", "About"]}
+                    defaultHidden={["About"]}>
 
-            </section>
+                    <>
+                      {blogs == null ? (
+                        <Loader />
+                      ) : (
+                        blogs.results.length ? blogs.results.map((blog, i) => {
+                          return (
+                            <AnimationWrapper
+                              transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.05 }}
+                              key={i}>
+                              <BlogPostCard
+                                content={blog}
+                                author={blog.author.personal_info}
+                              />
+                            </AnimationWrapper>
+                          );
+                        }) : <NoDataMessage message="No stories published yet" />
+                      )}
+
+                      <LoadMoreDataBtn state={blogs} fetchDataFun={getBlogs} />
+                    </>
+
+                    <AboutUser bio={bio} social_links={social_links} joinedAt={joinedAt} />
+
+                  </InPageNavigation>
+                </div>
+                <aside className="w-[280px] flex-none max-md:hidden">
+                  <h2 className="border-b border-border pb-3 text-sm font-semibold uppercase tracking-[0.16em] text-black">About</h2>
+                  <AboutUser bio={bio} social_links={social_links} joinedAt={joinedAt} />
+                </aside>
+              </div>
+            </div>
               : <PageNotFound/> 
           }
         </AnimationWrapper>

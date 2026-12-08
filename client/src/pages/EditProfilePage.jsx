@@ -4,7 +4,7 @@ import axios from "axios";
 import { profileDataStructure } from "./ProfilePage";
 import AnimationWrapper from "../common/PageAnimation";
 import Loader from "../components/loader.component";
-import toast, { Toaster } from "react-hot-toast";
+import toast from "react-hot-toast";
 import InputBoxComponent from "../components/InputBoxComponent";
 import { uploadImage } from "../common/Aws";
 import { storeInSession } from "../common/Session";
@@ -189,7 +189,7 @@ const EditProfilePage = () => {
         <Loader />
       ) : (
         <form ref={editProfileForm}>
-          <Toaster />
+
 
           <h1 className="max-md:hidden"></h1>
           <div className="flex flex-col lg:flex-row items-start py-10 gap-8 lg:gap-10">

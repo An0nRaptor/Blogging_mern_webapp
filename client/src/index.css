@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Gelasio:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
+/* Fonts are loaded from index.html (preconnect + one stylesheet). */
 /* Icons: SVG via components/Icon.jsx (the Flaticon font pack was ~1.8 MB). */
 
 @tailwind base;
@@ -6,33 +6,58 @@
 @tailwind utilities;
 
 @layer base {
+    /* Light: warm paper and deep ink blue. */
     :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 14%;
+        --background: 40 25% 97%;
+        --foreground: 30 8% 11%;
         --card: 0 0% 100%;
-        --card-foreground: 0 0% 14%;
+        --card-foreground: 30 8% 11%;
         --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 14%;
-        --primary: 262 83% 58%;
+        --popover-foreground: 30 8% 11%;
+        --primary: 214 58% 31%;
         --primary-foreground: 0 0% 100%;
-        --secondary: 0 0% 95%;
-        --secondary-foreground: 0 0% 14%;
-        --muted: 0 0% 96%;
-        --muted-foreground: 0 0% 42%;
-        --accent: 262 100% 96%;
-        --accent-foreground: 262 60% 32%;
-        --destructive: 0 84% 63%;
+        --secondary: 40 16% 92%;
+        --secondary-foreground: 30 8% 14%;
+        --muted: 40 16% 94%;
+        --muted-foreground: 30 5% 38%;
+        --accent: 214 45% 94%;
+        --accent-foreground: 214 58% 27%;
+        --destructive: 0 72% 51%;
         --destructive-foreground: 0 0% 100%;
-        --border: 0 0% 90%;
-        --input: 0 0% 88%;
-        --ring: 262 83% 58%;
+        --border: 38 12% 86%;
+        --input: 38 12% 83%;
+        --ring: 214 58% 40%;
         --radius: 0.75rem;
+        color-scheme: light;
+    }
+    /* Dark: warm charcoal, light ink. */
+    .dark {
+        --background: 30 6% 7%;
+        --foreground: 40 18% 91%;
+        --card: 30 5% 10%;
+        --card-foreground: 40 18% 91%;
+        --popover: 30 5% 12%;
+        --popover-foreground: 40 18% 91%;
+        --primary: 212 85% 74%;
+        --primary-foreground: 216 45% 11%;
+        --secondary: 30 5% 15%;
+        --secondary-foreground: 40 18% 91%;
+        --muted: 30 5% 13%;
+        --muted-foreground: 35 7% 63%;
+        --accent: 214 28% 18%;
+        --accent-foreground: 212 85% 82%;
+        --destructive: 0 75% 62%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 30 5% 19%;
+        --input: 30 5% 23%;
+        --ring: 212 85% 74%;
+        color-scheme: dark;
     }
 }
 
 @layer components {
     * {
-        @apply m-0 p-0 box-border text-base outline-purple/30 duration-100;
+        @apply m-0 p-0 box-border text-base outline-primary/40 duration-100;
     }
 
     html{
@@ -40,7 +65,7 @@
     }
 
     body {
-        @apply font-inter font-normal text-black;
+        @apply bg-background font-inter font-normal text-black antialiased;
     }
 
     i {
@@ -52,7 +77,7 @@
     }
 
     ::selection {
-        @apply bg-purple/30;
+        @apply bg-primary/25;
     }
 
     img{
@@ -60,11 +85,11 @@
     }
 
     .navbar{
-        @apply z-10 sticky top-0 flex items-center gap-12 w-full px-[5vw] py-5 h-[80px] border-b border-border bg-white/80 backdrop-blur-md;
+        @apply z-10 sticky top-0 flex items-center gap-6 md:gap-10 w-full px-[5vw] py-5 h-[72px] border-b border-border bg-background/90 backdrop-blur-md;
     }
 
     .h-cover{
-        @apply min-h-[calc(100vh-80px)];
+        @apply min-h-[calc(100vh-72px)];
     }
 
     .center{
@@ -113,11 +138,11 @@
 
     /* Only the editor's own headings; pages style their headings explicitly. */
     #textEditor h2{
-        @apply font-inter text-4xl leading-normal font-bold max-md:text-3xl max-md:leading-snug !important;
+        @apply font-display text-4xl leading-normal font-semibold tracking-tight max-md:text-3xl max-md:leading-snug !important;
     }
 
     #textEditor h3 {
-        @apply font-inter text-3xl leading-loose max-md:text-2xl max-md:leading-normal !important;
+        @apply font-display text-3xl font-semibold leading-loose max-md:text-2xl max-md:leading-normal !important;
     }
 
     #textEditor *{
@@ -137,7 +162,7 @@
     }
 
     .blog-index{
-        @apply font-display text-3xl font-bold leading-none text-primary/25 lg:text-4xl;
+        @apply font-display text-[30px] font-semibold leading-none text-primary/30 tabular-nums;
     }
 
     /* ---------- Redesign ---------- */
@@ -156,7 +181,17 @@
         @apply mx-auto max-w-[680px] text-black;
     }
     .prose-blog p{
-        @apply my-6 font-gelasio text-[19px] leading-[1.8] text-black/90 md:text-[20px];
+        @apply my-6 font-gelasio text-[19px] leading-[1.75] text-black/90 md:text-[21px];
+    }
+    /* Lead paragraph a touch larger, like a magazine standfirst. */
+    .prose-blog > p:first-child{
+        @apply text-[21px] md:text-[23px] text-black;
+    }
+    .prose-blog h2, .prose-blog h3{
+        @apply scroll-mt-28 tracking-tight;
+    }
+    .prose-blog strong, .prose-blog b{
+        @apply font-semibold text-black;
     }
     .prose-blog h2{
         @apply mt-12 mb-4 font-display text-3xl font-bold leading-tight md:text-[34px] !important;
@@ -168,13 +203,22 @@
         @apply my-6 pl-6 font-gelasio text-[19px] leading-[1.8] md:text-[20px];
     }
     .prose-blog li{
-        @apply my-2 pl-1;
+        @apply my-2 pl-1 font-gelasio text-[19px] leading-[1.75] text-black/90 md:text-[21px];
+    }
+    /* The global "*" rule sets 14px on every element; inline elements in
+       article text should follow their paragraph instead. */
+    .prose-blog :where(b, strong, i, em, u, a, span, mark, s, sup, sub){
+        font-size: inherit;
+        line-height: inherit;
     }
     .prose-blog a{
         @apply text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary;
     }
     .prose-blog code{
-        @apply rounded bg-secondary px-1.5 py-0.5 font-mono text-[0.85em];
+        @apply rounded bg-secondary px-1.5 py-0.5 font-mono text-[0.82em];
+    }
+    .prose-blog mark{
+        @apply rounded bg-[#fde68a] px-1 text-[#1c1917];
     }
     .prose-blog figure img{
         @apply rounded-xl;
@@ -196,4 +240,29 @@
 .cdx-settings-button[data-tune='withBackground'],
 .cdx-settings-button[data-tune='stretched'] {
   display: none;
+}
+
+/* Code blocks: GitHub-like colours for highlight.js, same in both themes. */
+.code-block{ background:#0f1419; color:#e6e1d6; }
+.dark .code-block{ box-shadow: 0 0 0 1px hsl(var(--border)); }
+.code-block .hljs-keyword, .code-block .hljs-built_in, .code-block .hljs-selector-tag{ color:#ff8f70; }
+.code-block .hljs-string, .code-block .hljs-attr{ color:#a5d6a7; }
+.code-block .hljs-number, .code-block .hljs-literal{ color:#f9c97a; }
+.code-block .hljs-title, .code-block .hljs-title.function_{ color:#8fc7ff; }
+.code-block .hljs-comment{ color:#7d8590; font-style:italic; }
+.code-block .hljs-variable, .code-block .hljs-params{ color:#e6e1d6; }
+.code-block .hljs-tag, .code-block .hljs-name{ color:#7ee0c3; }
+
+/* Editor.js toolbar and popovers in dark mode. */
+.dark .ce-toolbar__plus, .dark .ce-toolbar__settings-btn{ color: hsl(var(--foreground)); }
+.dark .ce-toolbar__plus:hover, .dark .ce-toolbar__settings-btn:hover{ background: hsl(var(--secondary)); }
+.dark .ce-popover, .dark .ce-inline-toolbar, .dark .ce-conversion-toolbar, .dark .ce-settings{
+    background: hsl(var(--popover)); color: hsl(var(--foreground)); border-color: hsl(var(--border));
+}
+.dark .ce-popover-item:hover, .dark .ce-inline-tool:hover, .dark .ce-popover__item:hover{ background: hsl(var(--secondary)); }
+.dark .cdx-input, .dark .cdx-search-field{ background: hsl(var(--secondary)); border-color: hsl(var(--border)); color: hsl(var(--foreground)); }
+.dark .ce-block--selected .ce-block__content{ background: hsl(var(--accent)); }
+
+@media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

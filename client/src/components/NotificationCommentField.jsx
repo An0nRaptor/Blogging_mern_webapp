@@ -1,5 +1,5 @@
 import { useContext, useState } from "react"
-import  { Toaster,toast } from "react-hot-toast"
+import { toast } from "react-hot-toast"
 import {UserContext} from "../App"
 import axios from "axios"
 
@@ -48,7 +48,7 @@ const NotificationCommentField = ({_id,blog_author,index=undefined,replyingTo=un
 
   return (
     <>
-    <Toaster/>
+
       <textarea
         value={comment}
         onChange={(e) => setComment(e.target.value)}

@@ -28,29 +28,32 @@ const Stats = ({ activity }) => (
 );
 
 const Tag = ({ children }) => (
-  <span className="rounded-full bg-accent px-2.5 py-0.5 text-sm font-medium capitalize text-accent-foreground">{children}</span>
+  <span className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">{children}</span>
 );
 
-// variant "featured": large horizontal card (newest post on the home page)
-// variant "card": vertical card with image on top (home grid)
-// variant "row": compact list row (profile, search, related posts)
+// Rough read time from the description length isn't reliable, so cards show
+// the date and stats only; the post page shows the real read time.
+
+// variant "featured": the lead story at the top of the home page
+// variant "card": vertical card with image on top (related posts)
+// variant "row": editorial list row with a thumbnail on the right
 const BlogPostCard = ({ content, author, variant = "row" }) => {
   const { publishedAt, tags, title, desc, banner, activity, blog_id: id } = content;
 
   if (variant === "featured") {
     return (
-      <Link to={`/blog/${id}`} className="group surface grid overflow-hidden transition-shadow hover:shadow-lift md:grid-cols-[1.15fr_1fr]">
-        <div className="aspect-[16/10] overflow-hidden bg-secondary md:aspect-auto md:min-h-[320px]">
-          <img src={banner} alt="" className="transition-transform duration-500 group-hover:scale-[1.03]" />
+      <Link to={`/blog/${id}`} className="group grid gap-6 md:grid-cols-12 md:gap-10">
+        <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-secondary md:col-span-7">
+          <img src={banner} alt="" className="transition-transform duration-700 group-hover:scale-[1.03]" />
         </div>
-        <div className="flex flex-col p-6 md:p-8">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold uppercase tracking-wider text-primary">Latest</span>
+        <div className="flex flex-col justify-center md:col-span-5">
+          <div className="flex items-center gap-3">
+            <span className="rounded-full bg-primary px-2.5 py-0.5 text-sm font-semibold uppercase tracking-wider text-primary-foreground">Featured</span>
             {tags?.[0] && <Tag>{tags[0]}</Tag>}
           </div>
-          <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-black transition-colors group-hover:text-primary md:text-[34px]">{title}</h2>
-          <p className="mt-3 line-clamp-3 font-gelasio text-xl leading-8 text-black/75">{desc}</p>
-          <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+          <h2 className="mt-4 font-display text-[2.1rem] font-semibold leading-[1.1] tracking-tight text-black decoration-primary/40 decoration-2 underline-offset-[6px] group-hover:underline md:text-[2.8rem]">{title}</h2>
+          <p className="mt-4 line-clamp-3 font-gelasio text-2xl leading-8 text-black/70">{desc}</p>
+          <div className="mt-6 flex items-center justify-between gap-3">
             <AuthorLine author={author} publishedAt={publishedAt} />
             <Stats activity={activity} />
           </div>
@@ -61,17 +64,16 @@ const BlogPostCard = ({ content, author, variant = "row" }) => {
 
   if (variant === "card") {
     return (
-      <Link to={`/blog/${id}`} className="group surface flex h-full flex-col overflow-hidden transition-shadow hover:shadow-lift">
-        <div className="aspect-[16/9] overflow-hidden bg-secondary">
-          <img src={banner} alt="" loading="lazy" className="transition-transform duration-500 group-hover:scale-[1.04]" />
+      <Link to={`/blog/${id}`} className="group flex h-full flex-col">
+        <div className="aspect-[3/2] overflow-hidden rounded-xl bg-secondary">
+          <img src={banner} alt="" loading="lazy" className="transition-transform duration-700 group-hover:scale-[1.04]" />
         </div>
-        <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-1 flex-col pt-4">
           {tags?.[0] && <div><Tag>{tags[0]}</Tag></div>}
-          <h3 className="mt-3 line-clamp-2 font-display text-2xl font-bold leading-snug text-black transition-colors group-hover:text-primary">{title}</h3>
+          <h3 className="mt-2 line-clamp-2 font-display text-[1.6rem] font-semibold leading-snug tracking-tight text-black decoration-primary/40 underline-offset-4 group-hover:underline">{title}</h3>
           <p className="mt-2 line-clamp-2 font-gelasio text-xl leading-7 text-black/70">{desc}</p>
-          <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+          <div className="mt-auto flex items-center justify-between gap-3 pt-4">
             <AuthorLine author={author} publishedAt={publishedAt} />
-            <Stats activity={activity} />
           </div>
         </div>
       </Link>
@@ -79,18 +81,18 @@ const BlogPostCard = ({ content, author, variant = "row" }) => {
   }
 
   return (
-    <Link to={`/blog/${id}`} className="group flex items-center gap-5 border-b border-border py-6">
+    <Link to={`/blog/${id}`} className="group flex items-start gap-5 border-b border-border py-7 first:pt-2 sm:gap-8">
       <div className="min-w-0 flex-1">
         <AuthorLine author={author} publishedAt={publishedAt} />
-        <h3 className="mt-3 line-clamp-2 font-display text-2xl font-bold leading-snug text-black transition-colors group-hover:text-primary">{title}</h3>
+        <h3 className="mt-2.5 line-clamp-2 font-display text-[1.6rem] font-semibold leading-snug tracking-tight text-black decoration-primary/40 underline-offset-4 group-hover:underline sm:text-[1.75rem]">{title}</h3>
         <p className="mt-2 line-clamp-2 font-gelasio text-xl leading-7 text-black/70 max-sm:hidden">{desc}</p>
-        <div className="mt-4 flex items-center gap-3">
+        <div className="mt-3 flex items-center gap-4">
           {tags?.[0] && <Tag>{tags[0]}</Tag>}
           <Stats activity={activity} />
         </div>
       </div>
-      <div className="h-24 w-24 flex-none overflow-hidden rounded-xl bg-secondary sm:h-28 sm:w-36">
-        <img src={banner} alt="" loading="lazy" className="transition-transform duration-500 group-hover:scale-[1.05]" />
+      <div className="aspect-[4/3] w-24 flex-none overflow-hidden rounded-lg bg-secondary sm:w-40">
+        <img src={banner} alt="" loading="lazy" className="transition-transform duration-700 group-hover:scale-[1.05]" />
       </div>
     </Link>
   );

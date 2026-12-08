@@ -15,7 +15,7 @@ const PageNotFound = () => {
       </Link> </p>
 
       <div className="mt-auto">
-          <img src={fullLogo} className="h-8 object-contain block max-auto select-none"/>
+          <img src={fullLogo} alt="Blogspace" className="h-8 object-contain block mx-auto select-none dark:invert"/>
           <p className="mt-5 text-dark-grey">Read millions of stories around the world.</p>
       </div>
     </section>

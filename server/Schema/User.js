@@ -71,6 +71,21 @@ const userSchema = mongoose.Schema({
             type: Number,
             default: 0
         },
+        total_followers: {
+            type: Number,
+            default: 0
+        },
+    },
+    // Writers this user follows (newest first) and posts saved for later.
+    following: {
+        type: [ Schema.Types.ObjectId ],
+        ref: 'users',
+        default: [],
+    },
+    bookmarks: {
+        type: [ Schema.Types.ObjectId ],
+        ref: 'blogs',
+        default: [],
     },
     google_auth: {
         type: Boolean,

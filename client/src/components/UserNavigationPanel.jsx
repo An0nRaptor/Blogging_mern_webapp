@@ -3,6 +3,7 @@ import { useContext } from "react";
 import { UserContext } from "../App";
 import { removeFromSession } from "../common/Session";
 import Icon from "./Icon";
+import { Bookmark } from "lucide-react";
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -33,6 +34,13 @@ const UserNavigationPanel = () => {
         <Link to={`/user/${username}`}>
           <Icon name="fi-rr-user" />
           Profile
+        </Link>
+      </DropdownMenuItem>
+
+      <DropdownMenuItem asChild>
+        <Link to="/reading-list">
+          <Bookmark className="h-4 w-4" />
+          Reading list
         </Link>
       </DropdownMenuItem>
 

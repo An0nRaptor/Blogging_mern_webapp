@@ -2,7 +2,7 @@ import AnimationWrapper from "../common/PageAnimation";
 import InputBoxComponent from "../components/InputBoxComponent";
 import fullLogo from "../imgs/full-logo.png";
 import { Link, Navigate } from "react-router-dom";
-import {Toaster,toast} from "react-hot-toast";
+import { toast } from "react-hot-toast";
 import axios from "axios";
 import { storeInSession } from "../common/Session";
 import { UserContext } from "../App";
@@ -125,14 +125,14 @@ const UserAuthForm = ({ type }) => {
 
     redirect || access_token ? <Navigate to="/" /> : <AnimationWrapper key={type}>
 
-      <Toaster/>
+
       <section className="grid min-h-svh lg:grid-cols-2">
 
         {/* Form side */}
         <div className="flex flex-col gap-4 p-6 md:p-10">
           <div className="flex justify-center md:justify-start">
             <Link to="/" className="inline-flex">
-              <img src={fullLogo} className="h-7" alt="Blogspace" />
+              <img src={fullLogo} className="h-7 dark:invert" alt="Blogspace" />
             </Link>
           </div>
 
@@ -150,12 +150,17 @@ const UserAuthForm = ({ type }) => {
               </div>
 
               {type != "sign-in" ? (
+                <>
                 <InputBoxComponent
                   type="text"
                   name="fullName"
                   placeholder="Full Name"
                   icon="fi-rr-user"/>
-
+                {/* Spam trap: hidden from people, so only bots fill it in. */}
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label>Company<input type="text" name="company" tabIndex={-1} autoComplete="off" /></label>
+                </div>
+                </>
               ) : (" ")}
 
               <InputBoxComponent
@@ -224,7 +229,7 @@ const UserAuthForm = ({ type }) => {
         </div>
 
         {/* Brand side, hidden on small screens */}
-        <div className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-gradient-to-br from-primary via-primary to-accent p-10 text-primary-foreground">
+        <div className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#1b3354] via-[#24497e] to-[#5b84bd] p-10 text-[#ffffff]">
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.07]"
             style={{
@@ -243,12 +248,12 @@ const UserAuthForm = ({ type }) => {
             <p className="text-3xl font-gelasio leading-snug mb-4">
               "A place to read, write, and share ideas that matter."
             </p>
-            <p className="text-primary-foreground/70">
+            <p className="text-[#ffffffb3]">
               Join a community of writers and readers publishing every day.
             </p>
           </div>
 
-          <div className="relative text-sm text-primary-foreground/60">
+          <div className="relative text-sm text-[#ffffff99]">
             &copy; {new Date().getFullYear()} Blogspace. All rights reserved.
           </div>
         </div>
