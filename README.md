@@ -6,7 +6,7 @@ A full-stack blogging platform: write rich posts with a block-based editor, save
 
 ## Features
 
-- **Editorial design**: lead story, numbered trending list and topic chips; Newsreader headlines, Source Serif 4 for reading and Inter for the interface; light and dark themes
+- **Editorial design**: lead story, numbered trending list and topic chips; Fraunces headlines, Gelasio for reading and Inter for the interface; light and dark themes
 - **Reading**: progress bar, an "On this page" table of contents, highlighted code blocks with a copy button, read time, and "More from" the author
 - **Bookmarks**: save stories to a personal reading list
 - **Following**: follow writers and read their posts in a Following feed; follower counts on profiles

@@ -68,12 +68,9 @@ export default {
 
         extend: {
             fontFamily: {
-              // Editorial set: Newsreader for headlines, Source Serif 4 for
-              // reading, Inter for the interface. (Class names kept from v1.)
-              inter: ["'Inter'", "system-ui", "sans-serif"],
-              gelasio: ["'Source Serif 4'", "Georgia", "serif"],
-              display: ["'Newsreader'", "Georgia", "serif"],
-              mono: ["'JetBrains Mono'", "ui-monospace", "SFMono-Regular", "Consolas", "monospace"]
+              inter: ["'Inter'", "sans-serif"],
+              gelasio: ["'Gelasio'", "serif"],
+              display: ["'Fraunces'", "'Gelasio'", "serif"]
             },
             borderRadius: {
               lg: 'var(--radius)',
